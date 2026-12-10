@@ -11,6 +11,11 @@ const githubPages404 = {
   closeBundle() {
     const dist = resolve(import.meta.dirname, 'dist')
     copyFileSync(resolve(dist, 'index.html'), resolve(dist, '404.html'))
+    // 404 없애기 (2026-12-10): 화면 주소마다 같은 이름의 .html을 만들어 두면(/figma-practice/paldal → paldal.html) 404 없이 정상으로 열린다
+    // 404.html은 주소를 잘못 입력했을 때만 쓰인다
+    for (const page of ['paldal', 'gwonseon', 'jangan', 'yeongtong', 'services', 'location']) {
+      copyFileSync(resolve(dist, 'index.html'), resolve(dist, `${page}.html`))
+    }
   },
 }
 
