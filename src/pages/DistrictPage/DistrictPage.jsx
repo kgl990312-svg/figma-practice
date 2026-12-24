@@ -43,14 +43,18 @@ function DistrictPage({ district }) {
       {/* 네비게이션 — 모바일은 MobileNav + 큰 제목, 데스크톱은 DesktopNav (CSS로 하나만 보임) */}
       <div className="district-page__top">
         <MobileNav variant="sub" />
-        <PageTitle title={title} />
       </div>
       <div className="district-page__nav-desktop">
         <DesktopNav />
         <Breadcrumb items={[{ label: '홈', href: toUrl('/') }, { label: title }]} />
       </div>
 
-      <main className="district-page__content">
+      <main className="district-page__content" id="main-content" tabIndex={-1}>
+        {/* 모바일 큰 제목 — 본문 안에 있어야 「본문 바로가기」로 제목부터 읽힘 */}
+        <div className="district-page__title">
+          <PageTitle title={title} />
+        </div>
+
         {/* 데스크톱만 — 「○○구 주민 전용 서비스」 제목 + 주의 박스 */}
         <section className="district-page__intro" aria-labelledby="district-intro">
           <SectionTitle id="district-intro" title={`${label}구 주민 전용 서비스`} />
@@ -90,7 +94,11 @@ function DistrictPage({ district }) {
           </div>
         </div>
 
-        <section aria-label="의료비지원">
+        <section aria-labelledby="district-support">
+          {/* 제목 단계가 h1 → h3으로 건너뛰지 않게 두는 화면 낭독기용 제목 */}
+          <h2 id="district-support" className="sr-only">
+            의료비지원
+          </h2>
           {/* 관할보건소방문하기·서식 다운로드 안내 상자는 이 구의 위치·교통 화면으로 연결 */}
           <JurisdictionService locationHref={location ? toUrl(`/location?gu=${id}`) : undefined} />
         </section>

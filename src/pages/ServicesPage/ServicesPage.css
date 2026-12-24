@@ -4,18 +4,16 @@
  * 데스크톱 (841px 이상) — 파일 아래쪽 미디어쿼리
  */
 
-/* 네비게이션 ↔ 대제목 8px */
-.services-page__top {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-8);
-}
-
-/* 대제목 ↔ 섹션타이틀 32px.
+/* 네비게이션 ↔ 대제목 8px.
  * 아래 117px은 Figma에 없는 여백 — TOP 버튼(아래 51px + 높이 50px)이 마지막 내용을 가리지 않게 */
 .services-page__content {
-  margin-top: var(--space-32);
+  margin-top: var(--space-8);
   padding-bottom: 7.3125rem; /* 117px = 51 + 50 + 16. 토큰 없음 */
+}
+
+/* 대제목 ↔ 섹션타이틀 32px */
+.services-page__title {
+  margin-bottom: var(--space-32);
 }
 
 /* 섹션타이틀 ↔ 아코디언 36px */
@@ -26,18 +24,21 @@
 }
 
 /* ───────── 모바일 / 데스크톱 전환 ───────── */
-.services-page__nav-desktop {
+.services-page__nav-desktop,
+.services-page__title-desktop {
   display: none;
 }
 
 /* ───────── 데스크톱 (841px 이상) — Figma 「데스크탑3~6(1440px-)」 ───────── */
 @media (min-width: 52.5625em) {
   .services-page__top,
+  .services-page__title,
   .services-page__top-button {
     display: none;
   }
 
-  .services-page__nav-desktop {
+  .services-page__nav-desktop,
+  .services-page__title-desktop {
     display: block;
   }
 

@@ -103,6 +103,32 @@ a {
   }
 }
 
+/* 본문 바로가기 — 평소에는 화면 위로 숨기고, Tab으로 포커스를 받으면 보임 */
+.skip-link {
+  position: fixed;
+  top: var(--space-8);
+  left: var(--space-8);
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  min-height: var(--touch-target-min);
+  padding: 0 var(--space-16);
+  border-radius: var(--button-radius-8);
+  background: var(--color-blue-700);
+  color: var(--color-white-900);
+  font: var(--typo-caption);
+  transform: translateY(-200%);
+}
+
+.skip-link:focus {
+  transform: none;
+}
+
+/* 본문은 건너뛰기로만 포커스를 받으므로 테두리를 그리지 않음 */
+main:focus {
+  outline: none;
+}
+
 /* 스크린리더 전용 텍스트 */
 .sr-only {
   position: absolute;

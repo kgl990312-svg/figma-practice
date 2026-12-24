@@ -84,11 +84,12 @@ function MedicalCenterCard({ name, phone, regions, showPressed = false }) {
                   <button
                     type="button"
                     className="medical-center-card__number"
-                    aria-label={`${region.label}구 ${name} 전화번호 ${region.phone} 복사`}
                     onClick={() => copy(region.phone)}
                   >
-                    <span className="medical-center-card__number-label">{region.label}</span>
+                    <span className="medical-center-card__number-label">{region.label}</span>{' '}
                     {copiedText(region.phone) ?? region.phone}
+                    {/* 보이는 글자를 그대로 읽고 설명만 덧붙임 — 음성으로도 조작할 수 있게 */}
+                    <span className="sr-only"> {name} 번호 복사</span>
                     {/* 다른 의료센터 카드처럼 번호 옆 전화 아이콘 (사용자 요청) */}
                     <CallIcons />
                   </button>
@@ -139,14 +140,15 @@ function MedicalCenterCard({ name, phone, regions, showPressed = false }) {
         <button
           type="button"
           className={`${className} medical-center-card--copy`}
-          aria-label={`${name} 전화번호 ${phone} 복사`}
           onClick={() => copy(phone)}
         >
-          {nameEl}
+          {nameEl}{' '}
           <span className="medical-center-card__call">
             {copiedText(phone) ?? phone}
             <CallIcons />
           </span>
+          {/* 보이는 글자를 그대로 읽고 설명만 덧붙임 — 음성으로도 조작할 수 있게 */}
+          <span className="sr-only"> 번호 복사</span>
         </button>
         {status}
       </div>

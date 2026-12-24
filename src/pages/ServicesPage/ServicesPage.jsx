@@ -90,16 +90,22 @@ function ServicesPage() {
       {/* 네비게이션 — 모바일은 MobileNav + 큰 제목, 데스크톱은 DesktopNav + 브레드크럼 (CSS로 하나만 보임) */}
       <div className="services-page__top">
         <MobileNav variant="sub" />
-        <PageTitle title="통합민원" />
       </div>
       <div className="services-page__nav-desktop">
         <DesktopNav />
         <Breadcrumb items={getBreadcrumb()} />
-        {/* 데스크톱에서는 큰 제목이 없어 화면 낭독기용 제목만 둠 */}
-        <h1 className="sr-only">통합민원</h1>
       </div>
 
-      <main className="services-page__content">
+      <main className="services-page__content" id="main-content" tabIndex={-1}>
+        {/* 모바일 큰 제목 — 본문 안에 있어야 「본문 바로가기」로 제목부터 읽힘 */}
+        <div className="services-page__title">
+          <PageTitle title="통합민원" />
+        </div>
+        {/* 데스크톱에서는 큰 제목이 없어 화면 낭독기용 제목만 둠 */}
+        <div className="services-page__title-desktop">
+          <h1 className="sr-only">통합민원</h1>
+        </div>
+
         <section className="services-page__section" aria-labelledby="services-title">
           <SectionTitle
             id="services-title"

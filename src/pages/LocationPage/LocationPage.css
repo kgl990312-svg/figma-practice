@@ -7,20 +7,13 @@
   --page-gutter: 0.875rem; /* 14px — Figma 위치·교통 화면 여백. 토큰 없음 */
 }
 
-/* 네비게이션 ↔ 대제목 8px */
-.location-page__top {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-8);
-}
-
-/* 섹션 사이 36px.
+/* 네비게이션 ↔ 대제목 8px, 섹션 사이 36px.
  * 아래 117px은 Figma에 없는 여백 — TOP 버튼(아래 51px + 높이 50px)이 마지막 내용을 가리지 않게 */
 .location-page__content {
   display: flex;
   flex-direction: column;
   gap: var(--space-section);
-  margin-top: var(--space-section);
+  margin-top: var(--space-8);
   padding-bottom: 7.3125rem; /* 117px = 51 + 50 + 16. 토큰 없음 */
 }
 
@@ -67,6 +60,7 @@
   }
 
   .location-page__top,
+  .location-page__title,
   .location-page__top-button {
     display: none;
   }
@@ -77,6 +71,7 @@
 
   /* TOP 버튼이 없으므로 아래 여백 64px */
   .location-page__content {
+    margin-top: var(--space-section);
     padding-bottom: var(--space-section);
   }
 

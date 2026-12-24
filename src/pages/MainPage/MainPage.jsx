@@ -114,7 +114,7 @@ function MainPage() {
         <DesktopNav />
       </div>
 
-      <main className="main-page__content">
+      <main className="main-page__content" id="main-content" tabIndex={-1}>
         <h1 className="sr-only">수원시보건소</h1>
 
         <img

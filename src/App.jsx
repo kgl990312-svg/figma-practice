@@ -1,3 +1,4 @@
+import { useEffect } from 'react'
 import './App.css'
 import MainPage from './pages/MainPage/MainPage.jsx'
 import DistrictPage from './pages/DistrictPage/DistrictPage.jsx'
@@ -14,18 +15,43 @@ import { currentPath } from './utils/url.js'
  *   /services?open=…                          화면 3 통합민원
  *   /location?gu=…                            화면 4 위치·교통 (구 값이 없거나 틀리면 팔달)
  * 그 밖의 주소는 메인을 보여 준다.
+ *
+ * 접근성 (KWCAG 2.2, 2026-12-24)
+ *   - 화면마다 다른 브라우저 제목: 「팔달보건소 - 수원시보건소」, 메인은 「수원시보건소」
+ *   - 「본문 바로가기」: Tab을 처음 누르면 나타나고, 누르면 메뉴를 건너뛰고 본문(main)으로 간다
  */
-function App() {
+const SITE_NAME = '수원시보건소'
+
+// 주소에 맞는 화면과 브라우저 제목
+function findPage() {
   const path = currentPath()
   const district = findDistrict(path.slice(1))
 
-  if (district) return <DistrictPage district={district} />
-  if (path === '/services') return <ServicesPage />
+  if (district) return { title: district.title, page: <DistrictPage district={district} /> }
+  if (path === '/services') return { title: '통합민원', page: <ServicesPage /> }
   if (path === '/location') {
     const gu = new URLSearchParams(window.location.search).get('gu')
-    return <LocationPage district={findDistrict(gu) ?? findDistrict('paldal')} />
+    const target = findDistrict(gu) ?? findDistrict('paldal')
+    return { title: `${target.title} 위치·교통`, page: <LocationPage district={target} /> }
   }
-  return <MainPage />
+  return { title: null, page: <MainPage /> }
+}
+
+function App() {
+  const { title, page } = findPage()
+
+  useEffect(() => {
+    document.title = title ? `${title} - ${SITE_NAME}` : SITE_NAME
+  }, [title])
+
+  return (
+    <>
+      <a className="skip-link" href="#main-content">
+        본문 바로가기
+      </a>
+      {page}
+    </>
+  )
 }
 
 export default App

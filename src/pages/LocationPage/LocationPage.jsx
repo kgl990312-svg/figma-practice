@@ -44,14 +44,18 @@ function LocationPage({ district }) {
       {/* 네비게이션 — 모바일은 MobileNav + 큰 제목, 데스크톱은 DesktopNav + 브레드크럼 (CSS로 하나만 보임) */}
       <div className="location-page__top">
         <MobileNav variant="sub" />
-        <PageTitle title="위치·교통" />
       </div>
       <div className="location-page__nav-desktop">
         <DesktopNav />
         <Breadcrumb items={[{ label: '홈', href: toUrl('/') }, { label: title, href: toUrl(`/${id}`) }, { label: '위치·교통' }]} />
       </div>
 
-      <main className="location-page__content">
+      <main className="location-page__content" id="main-content" tabIndex={-1}>
+        {/* 모바일 큰 제목 — 본문 안에 있어야 「본문 바로가기」로 제목부터 읽힘 */}
+        <div className="location-page__title">
+          <PageTitle title="위치·교통" />
+        </div>
+
         {/* 데스크톱만 — 제목 + 구 바꾸기 버튼 (누르면 그 구의 위치·교통으로 이동) */}
         <div className="location-page__desktop-head">
           <h1 className="location-page__desktop-title">보건소 위치·교통안내</h1>
